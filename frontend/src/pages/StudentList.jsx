@@ -130,12 +130,12 @@ const StudentList = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 p-8 text-slate-100">
+    <div className="min-h-screen bg-transparent p-8 text-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 text-glow">Student Directory</h1>
-            <p className="text-slate-400">
+            <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Student Directory</h1>
+            <p className="text-slate-500">
               Active Students: {students.filter(s => s.status !== 'left').length} | Left Hostel: {students.filter(s => s.status === 'left').length}
             </p>
           </div>
@@ -148,9 +148,9 @@ const StudentList = () => {
 
         {/* Admission Modal */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-            <div className="bg-[#0f0f13] border border-white/10 w-full max-w-4xl rounded-3xl p-8 max-h-[90vh] overflow-y-auto shadow-2xl shadow-indigo-500/10">
-              <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div className="bg-[#0f0f13] border border-slate-200 w-full max-w-4xl rounded-3xl p-8 max-h-[90vh] overflow-y-auto shadow-2xl shadow-indigo-500/10">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-3">
                 <div className="w-2 h-8 bg-indigo-500 rounded-full"></div>
                 {isEditing ? 'Update Student Record' : 'New Admission Form'}
               </h2>
@@ -179,7 +179,7 @@ const StudentList = () => {
 
                 <div className="flex gap-4 pt-6">
                   <button type="submit" className="flex-1 btn-primary py-4">{isEditing ? 'Update Student' : 'Confirm Admission'}</button>
-                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-white/5 hover:bg-white/10 text-slate-300 py-4 rounded-xl font-bold transition-all">Discard</button>
+                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-slate-50 hover:bg-slate-100 text-slate-700 py-4 rounded-xl font-bold transition-all">Discard</button>
                 </div>
               </form>
             </div>
@@ -188,7 +188,7 @@ const StudentList = () => {
 
         {/* View Details Modal */}
         {showViewModal && selectedStudent && (
-          <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="bg-[#0f0f13] border-2 border-indigo-500/30 w-full max-w-2xl rounded-[2.5rem] p-10 overflow-y-auto max-h-[90vh]">
               <div className="flex justify-between items-start mb-8">
                 <div className="flex items-center gap-6">
@@ -196,11 +196,11 @@ const StudentList = () => {
                     {selectedStudent.name.charAt(0)}
                   </div>
                   <div>
-                    <h2 className="text-3xl font-black text-white">{selectedStudent.name}</h2>
-                    <p className="text-indigo-400 font-bold tracking-widest uppercase text-xs">{selectedStudent.usn || selectedStudent.student_number}</p>
+                    <h2 className="text-3xl font-black text-slate-900">{selectedStudent.name}</h2>
+                    <p className="text-indigo-600 font-bold tracking-widest uppercase text-xs">{selectedStudent.usn || selectedStudent.student_number}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowViewModal(false)} className="bg-white/5 hover:bg-white/10 p-3 rounded-2xl text-slate-400 hover:text-white transition-all">✕</button>
+                <button onClick={() => setShowViewModal(false)} className="bg-slate-50 hover:bg-slate-100 p-3 rounded-2xl text-slate-500 hover:text-slate-900 transition-all">✕</button>
               </div>
 
               <div className="grid grid-cols-2 gap-8 mb-10">
@@ -214,55 +214,55 @@ const StudentList = () => {
                 <DetailRow label="Aadhar" value={selectedStudent.aadhar_number} />
               </div>
 
-              <div className="space-y-6 bg-white/5 p-6 rounded-3xl border border-white/5">
+              <div className="space-y-6 bg-slate-50 p-6 rounded-3xl border border-slate-200/80">
                 <div>
                   <p className="text-[10px] font-black uppercase text-slate-500 mb-1">Local Address</p>
-                  <p className="text-white text-sm">{selectedStudent.address || 'N/A'}</p>
+                  <p className="text-slate-900 text-sm">{selectedStudent.address || 'N/A'}</p>
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase text-slate-500 mb-1">Permanent Address</p>
-                  <p className="text-white text-sm">{selectedStudent.permanent_address || 'N/A'}</p>
+                  <p className="text-slate-900 text-sm">{selectedStudent.permanent_address || 'N/A'}</p>
                 </div>
               </div>
 
-              <div className="mt-8 pt-8 border-t border-white/5 flex gap-4">
+              <div className="mt-8 pt-8 border-t border-slate-200/80 flex gap-4">
                 <button onClick={() => { setShowViewModal(false); handleOpenEdit(selectedStudent); }} className="flex-1 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-bold transition-all shadow-lg shadow-indigo-600/20">Edit Record</button>
-                <button onClick={() => setShowViewModal(false)} className="flex-1 py-4 bg-white/5 hover:bg-white/10 text-slate-300 rounded-2xl font-bold transition-all">Close</button>
+                <button onClick={() => setShowViewModal(false)} className="flex-1 py-4 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-2xl font-bold transition-all">Close</button>
               </div>
             </div>
           </div>
         )}
 
         {/* Tab Buttons */}
-        <div className="flex gap-4 mb-6 border-b border-white/5 pb-2">
+        <div className="flex gap-4 mb-6 border-b border-slate-200/80 pb-2">
           <button 
             onClick={() => setActiveTab('active')}
-            className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'active' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}
+            className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'active' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-500 hover:text-white hover:bg-slate-50'}`}
           >
             Active Students ({students.filter(s => s.status !== 'left').length})
           </button>
           <button 
             onClick={() => setActiveTab('left')}
-            className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'left' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}
+            className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'left' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-500 hover:text-white hover:bg-slate-50'}`}
           >
             Left Hostel ({students.filter(s => s.status === 'left').length})
           </button>
         </div>
 
         <div className="glass-card overflow-hidden">
-          <div className="p-6 border-b border-white/5 flex items-center gap-4 bg-white/5">
+          <div className="p-6 border-b border-slate-200/80 flex items-center gap-4 bg-slate-50">
             <HiSearch className="text-slate-500 text-xl" />
             <input 
               type="text" 
               placeholder="Search by name or Student ID (e.g. STU2024)..." 
-              className="bg-transparent border-none text-white w-full focus:ring-0"
+              className="bg-transparent border-none text-slate-900 w-full focus:ring-0"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           
           <table className="w-full text-left">
-            <thead className="bg-white/5 text-slate-400 text-xs uppercase font-bold tracking-widest">
+            <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-widest">
               <tr>
                 <th className="px-6 py-4">Student ID / Name</th>
                 <th className="px-6 py-4">Contact</th>
@@ -275,10 +275,10 @@ const StudentList = () => {
               {filteredStudents.map(student => (
                 <tr key={student.student_id} className="hover:bg-white/[0.02] transition-colors group">
                   <td className="px-6 py-4">
-                    <p className="text-indigo-400 font-bold text-[10px] mb-1 tracking-widest">{student.student_number || 'PENDING'}</p>
+                    <p className="text-indigo-600 font-bold text-[10px] mb-1 tracking-widest">{student.student_number || 'PENDING'}</p>
                     <button 
                       onClick={() => { setSelectedStudent(student); setShowViewModal(true); }}
-                      className="text-white font-bold hover:text-indigo-400 transition-colors text-left"
+                      className="text-slate-900 font-bold hover:text-indigo-600 transition-colors text-left"
                     >
                       {student.name}
                     </button>
@@ -292,26 +292,26 @@ const StudentList = () => {
                     <p className="text-xs text-slate-500">{student.branch}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${student.room_number ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20'}`}>
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${student.room_number ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-rose-500/10 text-rose-600 border-rose-500/20'}`}>
                       {student.room_number ? `Room ${student.room_number}` : 'No Room'}
                     </span>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
                       {student.status !== 'left' && (
-                        <button onClick={() => handleOpenEdit(student)} className="p-2 hover:bg-emerald-500/20 text-emerald-400 rounded-lg transition-all" title="Edit Student"><HiPencil /></button>
+                        <button onClick={() => handleOpenEdit(student)} className="p-2 hover:bg-emerald-500/20 text-emerald-600 rounded-lg transition-all" title="Edit Student"><HiPencil /></button>
                       )}
                       {student.status !== 'left' && (user.role === 'admin' || user.role === 'warden') && (
                         <button 
                           onClick={() => handleMarkLeft(student.student_id)} 
-                          className="p-2 hover:bg-rose-500/20 text-rose-400 rounded-lg transition-all"
+                          className="p-2 hover:bg-rose-500/20 text-rose-600 rounded-lg transition-all"
                           title="Mark as Left"
                         >
                           <HiUserRemove />
                         </button>
                       )}
                       {user.role === 'admin' && (
-                        <button onClick={() => handleDeleteStudent(student.student_id)} className="p-2 hover:bg-rose-500/20 text-rose-400 rounded-lg transition-all" title="Delete Record"><HiTrash /></button>
+                        <button onClick={() => handleDeleteStudent(student.student_id)} className="p-2 hover:bg-rose-500/20 text-rose-600 rounded-lg transition-all" title="Delete Record"><HiTrash /></button>
                       )}
                     </div>
                   </td>
@@ -328,7 +328,7 @@ const StudentList = () => {
 const DetailRow = ({ label, value }) => (
   <div>
     <p className="text-[10px] font-black uppercase text-slate-500 mb-1">{label}</p>
-    <p className="text-white font-bold">{value || 'Not Provided'}</p>
+    <p className="text-slate-900 font-bold">{value || 'Not Provided'}</p>
   </div>
 );
 
@@ -338,7 +338,7 @@ const FormInput = ({ label, value, onChange, type = "text", required = false }) 
     <input 
       type={type} required={required} value={value} 
       onChange={(e) => onChange(e.target.value)}
-      className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:border-indigo-500 focus:ring-0 outline-none transition-all"
+      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:border-indigo-500 focus:ring-0 outline-none transition-all"
     />
   </div>
 );
@@ -348,7 +348,7 @@ const FormTextArea = ({ label, value, onChange }) => (
     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">{label}</label>
     <textarea 
       value={value} onChange={(e) => onChange(e.target.value)}
-      className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:border-indigo-500 focus:ring-0 outline-none transition-all h-24"
+      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:border-indigo-500 focus:ring-0 outline-none transition-all h-24"
     />
   </div>
 );

@@ -78,12 +78,12 @@ const LeaveList = () => {
   };
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100">
+    <div className="p-8 bg-transparent min-h-screen text-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-10">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 text-glow">Leave Management</h1>
-            <p className="text-slate-400">Apply for and manage leave requests</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Leave Management</h1>
+            <p className="text-slate-500">Apply for and manage leave requests</p>
           </div>
           {user.role === 'student' && (
             <button onClick={() => setShowModal(true)} className="btn-primary">Apply for Leave</button>
@@ -92,7 +92,7 @@ const LeaveList = () => {
 
         <div className="glass-card overflow-hidden">
           <table className="w-full text-left">
-            <thead className="bg-white/5 text-slate-400 text-xs uppercase font-bold tracking-widest">
+            <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-widest">
               <tr>
                 <th className="px-6 py-4">Student</th>
                 <th className="px-6 py-4">Duration & Destination</th>
@@ -107,15 +107,15 @@ const LeaveList = () => {
               ) : leaves.map(leave => (
                 <tr key={leave.leave_id} className="hover:bg-white/[0.02]">
                   <td className="px-6 py-4">
-                    <p className="font-bold text-white">{leave.name}</p>
+                    <p className="font-bold text-slate-900">{leave.name}</p>
                     <p className="text-xs text-slate-500">{leave.email}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="flex items-center gap-2 text-sm text-indigo-400 font-bold mb-1">
+                    <div className="flex items-center gap-2 text-sm text-indigo-600 font-bold mb-1">
                       <HiCalendar />
                       {calculateDays(leave.from_date, leave.to_date)} Days
                     </div>
-                    <div className="flex items-center gap-1 text-[10px] text-slate-400 mb-1">
+                    <div className="flex items-center gap-1 text-[10px] text-slate-500 mb-1">
                       <HiLocationMarker className="text-indigo-500" />
                       {leave.destination || 'N/A'}
                     </div>
@@ -123,12 +123,12 @@ const LeaveList = () => {
                       {new Date(leave.from_date).toLocaleDateString()} - {new Date(leave.to_date).toLocaleDateString()}
                     </p>
                   </td>
-                  <td className="px-6 py-4 text-sm text-slate-400 italic">"{leave.reason}"</td>
+                  <td className="px-6 py-4 text-sm text-slate-500 italic">"{leave.reason}"</td>
                   <td className="px-6 py-4">
                     <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${
-                      leave.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
-                      leave.status === 'rejected' ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' :
-                      'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                      leave.status === 'approved' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' :
+                      leave.status === 'rejected' ? 'bg-rose-500/10 text-rose-600 border-rose-500/20' :
+                      'bg-amber-500/10 text-amber-600 border-amber-500/20'
                     }`}>
                       {leave.status}
                     </span>
@@ -143,7 +143,7 @@ const LeaveList = () => {
                       {leave.status === 'approved' && user.role === 'student' && (
                         <button 
                           onClick={() => { setSelectedLeave(leave); setShowQRModal(true); }}
-                          className="p-2 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 rounded-lg flex items-center gap-1 text-xs font-bold"
+                          className="p-2 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 rounded-lg flex items-center gap-1 text-xs font-bold"
                           title="View Gate QR Pass"
                         >
                           <HiQrcode className="text-lg" /> Pass
@@ -151,8 +151,8 @@ const LeaveList = () => {
                       )}
                       {(user.role === 'admin' || user.role === 'warden') && leave.status === 'pending' && (
                         <>
-                          <button onClick={() => handleUpdateStatus(leave.leave_id, 'approved')} className="p-2 hover:bg-emerald-500/20 text-emerald-400 rounded-lg"><HiCheckCircle className="text-xl" /></button>
-                          <button onClick={() => handleUpdateStatus(leave.leave_id, 'rejected')} className="p-2 hover:bg-rose-500/20 text-rose-400 rounded-lg"><HiXCircle className="text-xl" /></button>
+                          <button onClick={() => handleUpdateStatus(leave.leave_id, 'approved')} className="p-2 hover:bg-emerald-500/20 text-emerald-600 rounded-lg"><HiCheckCircle className="text-xl" /></button>
+                          <button onClick={() => handleUpdateStatus(leave.leave_id, 'rejected')} className="p-2 hover:bg-rose-500/20 text-rose-600 rounded-lg"><HiXCircle className="text-xl" /></button>
                         </>
                       )}
                     </div>
@@ -165,39 +165,39 @@ const LeaveList = () => {
 
         {/* Apply Modal */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="glass-card w-full max-w-md p-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-display">Leave Application</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-6 font-display">Leave Application</h2>
               <form onSubmit={handleApplyLeave} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">Start Date</label>
-                    <input type="date" required className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white" value={formData.from_date} onChange={(e) => setFormData({...formData, from_date: e.target.value})} />
+                    <input type="date" required className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900" value={formData.from_date} onChange={(e) => setFormData({...formData, from_date: e.target.value})} />
                   </div>
                   <div>
                     <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">End Date</label>
-                    <input type="date" required className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white" value={formData.to_date} onChange={(e) => setFormData({...formData, to_date: e.target.value})} />
+                    <input type="date" required className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900" value={formData.to_date} onChange={(e) => setFormData({...formData, to_date: e.target.value})} />
                   </div>
                 </div>
                 
                 <div className="p-4 bg-indigo-500/10 rounded-xl border border-indigo-500/20 flex justify-between items-center">
-                  <span className="text-xs font-bold text-indigo-400 uppercase tracking-widest">Total Duration</span>
-                  <span className="text-xl font-black text-white">{calculateDays(formData.from_date, formData.to_date)} Days</span>
+                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest">Total Duration</span>
+                  <span className="text-xl font-black text-slate-900">{calculateDays(formData.from_date, formData.to_date)} Days</span>
                 </div>
 
                 <div>
                   <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">Destination (Where are you going?)</label>
-                  <input type="text" required placeholder="e.g. Bangalore, Home, Hospital" className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white" value={formData.destination} onChange={(e) => setFormData({...formData, destination: e.target.value})} />
+                  <input type="text" required placeholder="e.g. Bangalore, Home, Hospital" className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900" value={formData.destination} onChange={(e) => setFormData({...formData, destination: e.target.value})} />
                 </div>
 
                 <div>
                   <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">Reason for Leave</label>
-                  <textarea required className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white h-24" value={formData.reason} onChange={(e) => setFormData({...formData, reason: e.target.value})} />
+                  <textarea required className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 h-24" value={formData.reason} onChange={(e) => setFormData({...formData, reason: e.target.value})} />
                 </div>
 
                 <div className="flex gap-4 pt-4">
                   <button type="submit" className="flex-1 btn-primary">Submit Application</button>
-                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-white/5 text-slate-300 rounded-xl font-bold">Cancel</button>
+                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-slate-50 text-slate-700 rounded-xl font-bold">Cancel</button>
                 </div>
               </form>
             </div>
@@ -206,38 +206,38 @@ const LeaveList = () => {
 
         {/* QR Code Modal */}
         {showQRModal && selectedLeave && (
-          <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="glass-card w-full max-w-sm p-8 text-center border-emerald-500/30 border-2">
               <div className="mb-6">
                 <div className="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <HiCheckCircle className="text-4xl text-emerald-500" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Leave Approved</h2>
-                <p className="text-slate-400 text-sm">Scan this QR at the gate</p>
+                <h2 className="text-2xl font-bold text-slate-900">Leave Approved</h2>
+                <p className="text-slate-500 text-sm">Scan this QR at the gate</p>
               </div>
 
               <div className="bg-white p-6 rounded-3xl mx-auto mb-8 shadow-2xl shadow-emerald-500/20 inline-block">
                 <QRCodeSVG value={`Hostel Leave Pass\nID: ${selectedLeave.leave_id}\nStudent: ${selectedLeave.name}\nDestination: ${selectedLeave.destination}\nFrom: ${new Date(selectedLeave.from_date).toLocaleDateString()}\nTo: ${new Date(selectedLeave.to_date).toLocaleDateString()}\nStatus: APPROVED`} size={200} includeMargin={true} />
               </div>
 
-              <div className="space-y-4 mb-8 text-left bg-white/5 p-4 rounded-2xl border border-white/5">
+              <div className="space-y-4 mb-8 text-left bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
                 <div>
                   <p className="text-[10px] font-black uppercase text-slate-500">Destination</p>
-                  <p className="text-white font-bold">{selectedLeave.destination}</p>
+                  <p className="text-slate-900 font-bold">{selectedLeave.destination}</p>
                 </div>
                 <div className="flex justify-between">
                   <div>
                     <p className="text-[10px] font-black uppercase text-slate-500">From</p>
-                    <p className="text-white font-bold">{new Date(selectedLeave.from_date).toLocaleDateString()}</p>
+                    <p className="text-slate-900 font-bold">{new Date(selectedLeave.from_date).toLocaleDateString()}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-[10px] font-black uppercase text-slate-500">To</p>
-                    <p className="text-white font-bold">{new Date(selectedLeave.to_date).toLocaleDateString()}</p>
+                    <p className="text-slate-900 font-bold">{new Date(selectedLeave.to_date).toLocaleDateString()}</p>
                   </div>
                 </div>
               </div>
 
-              <button onClick={() => setShowQRModal(false)} className="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-3 rounded-xl transition-all">Close Pass</button>
+              <button onClick={() => setShowQRModal(false)} className="w-full bg-slate-100 hover:bg-white/20 text-slate-900 font-bold py-3 rounded-xl transition-all">Close Pass</button>
             </div>
           </div>
         )}

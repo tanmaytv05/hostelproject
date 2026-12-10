@@ -46,17 +46,17 @@ const StudentSupport = () => {
   };
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100">
+    <div className="p-8 bg-transparent min-h-screen text-slate-100">
       <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
         
         {/* Left Column: Send Message */}
         <div>
           <header className="mb-10">
-            <div className="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-2xl text-indigo-400 mb-6">
+            <div className="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-2xl text-indigo-600 mb-6">
               <HiChatAlt2 />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Direct Support</h1>
-            <p className="text-slate-400 text-sm">Send private messages to the hostel administration.</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2">Direct Support</h1>
+            <p className="text-slate-500 text-sm">Send private messages to the hostel administration.</p>
           </header>
 
           <div className="glass-card p-8 border-t-4 border-indigo-500">
@@ -70,7 +70,7 @@ const StudentSupport = () => {
                     className={`p-4 rounded-xl border flex items-center justify-center gap-2 transition-all text-xs font-bold ${
                       recipient === 'admin' 
                         ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg' 
-                        : 'bg-white/5 border-white/10 text-slate-400'
+                        : 'bg-slate-50 border-slate-200 text-slate-500'
                     }`}
                   >
                     <HiShieldCheck /> Admin
@@ -81,7 +81,7 @@ const StudentSupport = () => {
                     className={`p-4 rounded-xl border flex items-center justify-center gap-2 transition-all text-xs font-bold ${
                       recipient === 'warden' 
                         ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg' 
-                        : 'bg-white/5 border-white/10 text-slate-400'
+                        : 'bg-slate-50 border-slate-200 text-slate-500'
                     }`}
                   >
                     <HiUser /> Warden
@@ -95,7 +95,7 @@ const StudentSupport = () => {
                   required
                   placeholder="Describe your concern..."
                   rows="4"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-indigo-500 transition-all text-sm"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 outline-none focus:border-indigo-500 transition-all text-sm"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                 />
@@ -115,11 +115,11 @@ const StudentSupport = () => {
         {/* Right Column: Private Inbox (Replies) */}
         <div>
           <header className="mb-10">
-            <div className="w-16 h-16 bg-emerald-500/20 rounded-2xl flex items-center justify-center text-2xl text-emerald-400 mb-6">
+            <div className="w-16 h-16 bg-emerald-500/20 rounded-2xl flex items-center justify-center text-2xl text-emerald-600 mb-6">
               <HiInbox />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Private Inbox</h1>
-            <p className="text-slate-400 text-sm">Official replies from the administration.</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2">Private Inbox</h1>
+            <p className="text-slate-500 text-sm">Official replies from the administration.</p>
           </header>
 
           <div className="space-y-4">
@@ -129,11 +129,11 @@ const StudentSupport = () => {
               <div key={msg.message_id} className="glass-card p-6 border-l-4 border-emerald-500">
                 <div className="flex justify-between items-center mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs text-emerald-400 font-bold">
+                    <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs text-emerald-600 font-bold">
                       {msg.sender_name.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white">{msg.sender_name}</h4>
+                      <h4 className="text-sm font-bold text-slate-900">{msg.sender_name}</h4>
                       <p className="text-[10px] text-slate-500 uppercase tracking-widest">{msg.sender_role}</p>
                     </div>
                   </div>
@@ -141,7 +141,7 @@ const StudentSupport = () => {
                     <HiClock /> {new Date(msg.created_at).toLocaleDateString()}
                   </div>
                 </div>
-                <div className="p-4 bg-white/5 rounded-xl text-xs text-slate-300 leading-relaxed border border-white/5">
+                <div className="p-4 bg-slate-50 rounded-xl text-xs text-slate-700 leading-relaxed border border-slate-200/80">
                   "{msg.content}"
                 </div>
               </div>

@@ -25,7 +25,7 @@ const ParentComplaints = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
@@ -33,42 +33,42 @@ const ParentComplaints = () => {
 
   const priorityColor = (p) => {
     switch (p) {
-      case 'high': return 'text-rose-400 bg-rose-500/10 border-rose-500/20';
-      case 'medium': return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
-      default: return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+      case 'high': return 'text-rose-600 bg-rose-500/10 border-rose-500/20';
+      case 'medium': return 'text-amber-600 bg-amber-500/10 border-amber-500/20';
+      default: return 'text-emerald-600 bg-emerald-500/10 border-emerald-500/20';
     }
   };
 
   const statusColor = (s) => {
     switch (s) {
-      case 'resolved': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-      case 'in_progress': return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
-      default: return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+      case 'resolved': return 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20';
+      case 'in_progress': return 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20';
+      default: return 'bg-amber-500/10 text-amber-600 border-amber-500/20';
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 p-8">
+    <div className="min-h-screen bg-transparent p-8">
       <div className="max-w-5xl mx-auto">
 
-        <h1 className="text-3xl font-black text-white mb-2">
+        <h1 className="text-3xl font-black text-slate-900 mb-2">
           <span className="bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent">Complaints</span>
         </h1>
-        <p className="text-slate-400 text-sm mb-8">View complaints raised by your child and their resolution status.</p>
+        <p className="text-slate-500 text-sm mb-8">View complaints raised by your child and their resolution status.</p>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-4 mb-8">
           <div className="glass-card p-5 text-center">
             <p className="text-[10px] font-black uppercase text-slate-500">Total</p>
-            <p className="text-2xl font-black text-white mt-1">{complaints.length}</p>
+            <p className="text-2xl font-black text-slate-900 mt-1">{complaints.length}</p>
           </div>
           <div className="glass-card p-5 text-center">
             <p className="text-[10px] font-black uppercase text-slate-500">Resolved</p>
-            <p className="text-2xl font-black text-emerald-400 mt-1">{complaints.filter(c => c.status === 'resolved').length}</p>
+            <p className="text-2xl font-black text-emerald-600 mt-1">{complaints.filter(c => c.status === 'resolved').length}</p>
           </div>
           <div className="glass-card p-5 text-center">
             <p className="text-[10px] font-black uppercase text-slate-500">Pending</p>
-            <p className="text-2xl font-black text-amber-400 mt-1">{complaints.filter(c => c.status === 'pending').length}</p>
+            <p className="text-2xl font-black text-amber-600 mt-1">{complaints.filter(c => c.status === 'pending').length}</p>
           </div>
         </div>
 
@@ -79,7 +79,7 @@ const ParentComplaints = () => {
               <div key={c.complaint_id} className="glass-card p-6">
                 <div className="flex justify-between items-start mb-3">
                   <div>
-                    <h3 className="text-white font-bold text-lg">{c.title}</h3>
+                    <h3 className="text-slate-900 font-bold text-lg">{c.title}</h3>
                     <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
                       {c.category} • {new Date(c.created_at).toLocaleDateString()}
                     </p>
@@ -93,14 +93,14 @@ const ParentComplaints = () => {
                     </span>
                   </div>
                 </div>
-                <p className="text-slate-300 text-sm bg-white/5 p-4 rounded-xl border border-white/5">{c.description}</p>
+                <p className="text-slate-700 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200/80">{c.description}</p>
               </div>
             ))}
           </div>
         ) : (
           <div className="glass-card py-16 text-center">
             <HiExclamation className="text-5xl text-slate-600 mx-auto mb-4" />
-            <p className="text-slate-400 font-bold">No complaints found.</p>
+            <p className="text-slate-500 font-bold">No complaints found.</p>
           </div>
         )}
 

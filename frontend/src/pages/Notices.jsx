@@ -108,7 +108,7 @@ const Notices = () => {
             <img 
               src={notice.attachment_url} 
               alt="Notice Attachment" 
-              className="max-h-96 rounded-xl border border-white/10 shadow-lg hover:opacity-95 transition-all cursor-zoom-in"
+              className="max-h-96 rounded-xl border border-slate-200 shadow-lg hover:opacity-95 transition-all cursor-zoom-in"
             />
           </a>
         </div>
@@ -121,11 +121,11 @@ const Notices = () => {
           href={notice.attachment_url} 
           target="_blank" 
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all max-w-sm text-left"
+          className="inline-flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-all max-w-sm text-left"
         >
-          <HiDocumentDownload className="text-2xl text-indigo-400 flex-shrink-0" />
+          <HiDocumentDownload className="text-2xl text-indigo-600 flex-shrink-0" />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-white truncate">{notice.file_name || 'Download PDF/Attachment'}</p>
+            <p className="text-xs font-bold text-slate-900 truncate">{notice.file_name || 'Download PDF/Attachment'}</p>
             <p className="text-[10px] text-slate-500">Click to view or download</p>
           </div>
         </a>
@@ -134,11 +134,11 @@ const Notices = () => {
   };
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen">
+    <div className="p-8 bg-transparent min-h-screen">
       <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2 text-glow">Hostel Notices</h1>
-          <p className="text-slate-400">Stay updated with the latest announcements.</p>
+          <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Hostel Notices</h1>
+          <p className="text-slate-500">Stay updated with the latest announcements.</p>
         </div>
         {(user.role === 'admin' || user.role === 'warden') && (
           <button 
@@ -163,9 +163,9 @@ const Notices = () => {
             <div key={notice.id} className="glass-card p-6 border-l-4 border-indigo-500 relative group">
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-white">{notice.title}</h3>
+                  <h3 className="text-xl font-bold text-slate-900">{notice.title}</h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Posted by <span className="text-indigo-400 font-bold uppercase">{notice.posted_by}</span> ({notice.poster_role}) • {new Date(notice.created_at).toLocaleDateString()}
+                    Posted by <span className="text-indigo-600 font-bold uppercase">{notice.posted_by}</span> ({notice.poster_role}) • {new Date(notice.created_at).toLocaleDateString()}
                   </p>
                 </div>
                 {(user.role === 'admin' || user.role === 'warden') && (
@@ -177,7 +177,7 @@ const Notices = () => {
                   </button>
                 )}
               </div>
-              <p className="text-slate-300 whitespace-pre-wrap leading-relaxed">{notice.content}</p>
+              <p className="text-slate-700 whitespace-pre-wrap leading-relaxed">{notice.content}</p>
               {renderNoticeAttachment(notice)}
             </div>
           ))}
@@ -186,27 +186,27 @@ const Notices = () => {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="glass-card w-full max-w-lg p-8 animate-in fade-in zoom-in duration-300">
-            <h2 className="text-2xl font-bold text-white mb-6">Create New Notice</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">Create New Notice</h2>
             <form onSubmit={handlePostNotice}>
               <div className="mb-4">
-                <label className="block text-slate-400 text-sm font-bold mb-2">Title</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">Title</label>
                 <input 
                   type="text" 
                   required
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:border-indigo-500 transition-colors"
                   value={newNotice.title}
                   onChange={(e) => setNewNotice({...newNotice, title: e.target.value})}
                   placeholder="e.g., Holiday Announcement"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-slate-400 text-sm font-bold mb-2">Content</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">Content</label>
                 <textarea 
                   required
                   rows="5"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:border-indigo-500 transition-colors"
                   value={newNotice.content}
                   onChange={(e) => setNewNotice({...newNotice, content: e.target.value})}
                   placeholder="Type your notice message here..."
@@ -215,15 +215,15 @@ const Notices = () => {
 
               {/* Attachment option */}
               <div className="mb-6">
-                <label className="block text-slate-400 text-sm font-bold mb-2">File Attachment (Optional)</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">File Attachment (Optional)</label>
                 
                 {attachment ? (
-                  <div className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
                     <div className="flex items-center gap-3 min-w-0">
-                      <HiDocumentDownload className="text-xl text-indigo-400 flex-shrink-0" />
+                      <HiDocumentDownload className="text-xl text-indigo-600 flex-shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-white truncate">{attachment.name}</p>
-                        <p className="text-[10px] text-emerald-400 flex items-center gap-1">
+                        <p className="text-xs font-bold text-slate-900 truncate">{attachment.name}</p>
+                        <p className="text-[10px] text-emerald-600 flex items-center gap-1">
                           <HiCheck /> Uploaded successfully
                         </p>
                       </div>
@@ -234,7 +234,7 @@ const Notices = () => {
                         setAttachment(null);
                         if (fileInputRef.current) fileInputRef.current.value = '';
                       }}
-                      className="p-1 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition-colors"
+                      className="p-1 hover:bg-slate-100 text-slate-500 hover:text-slate-900 rounded-lg transition-colors"
                     >
                       <HiX className="text-lg" />
                     </button>
@@ -252,8 +252,8 @@ const Notices = () => {
                       type="button"
                       disabled={uploading}
                       onClick={() => fileInputRef.current?.click()}
-                      className={`w-full py-4 border-2 border-dashed border-slate-800 hover:border-indigo-500/50 rounded-xl flex flex-col items-center justify-center gap-2 text-slate-400 hover:text-white transition-all bg-slate-900/50 ${
-                        uploading ? 'animate-pulse text-indigo-400 border-indigo-500/40' : ''
+                      className={`w-full py-4 border-2 border-dashed border-slate-200 hover:border-indigo-500/50 rounded-xl flex flex-col items-center justify-center gap-2 text-slate-500 hover:text-slate-900 transition-all bg-slate-50 ${
+                        uploading ? 'animate-pulse text-indigo-600 border-indigo-500/40' : ''
                       }`}
                     >
                       <HiPaperClip className="text-2xl" />
@@ -272,7 +272,7 @@ const Notices = () => {
                     setShowModal(false);
                     setAttachment(null);
                   }}
-                  className="px-6 py-2 text-slate-400 hover:text-white transition-colors"
+                  className="px-6 py-2 text-slate-500 hover:text-slate-900 transition-colors"
                 >
                   Cancel
                 </button>

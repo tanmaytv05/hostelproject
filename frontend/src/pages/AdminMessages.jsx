@@ -178,9 +178,9 @@ const AdminMessages = () => {
     });
 
   const getRoleBadgeColor = (role) => {
-    if (role === 'admin') return 'bg-rose-500/20 text-rose-400 border-rose-500/20';
-    if (role === 'warden') return 'bg-indigo-500/20 text-indigo-400 border-indigo-500/20';
-    return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/20';
+    if (role === 'admin') return 'bg-rose-500/20 text-rose-600 border-rose-500/20';
+    if (role === 'warden') return 'bg-indigo-500/20 text-indigo-600 border-indigo-500/20';
+    return 'bg-emerald-500/20 text-emerald-600 border-emerald-500/20';
   };
 
   const renderAttachment = (msg) => {
@@ -193,7 +193,7 @@ const AdminMessages = () => {
           <img
             src={msg.attachment_url}
             alt="Attachment"
-            className="max-w-xs rounded-xl border border-white/10 shadow-lg mt-2 mb-2 hover:opacity-90 transition-opacity cursor-zoom-in"
+            className="max-w-xs rounded-xl border border-slate-200 shadow-lg mt-2 mb-2 hover:opacity-90 transition-opacity cursor-zoom-in"
           />
         </a>
       );
@@ -204,12 +204,12 @@ const AdminMessages = () => {
         href={msg.attachment_url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-3 p-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl mt-2 mb-2 transition-all max-w-xs"
+        className="flex items-center gap-3 p-3 bg-slate-100 hover:bg-white/20 border border-slate-200 rounded-xl mt-2 mb-2 transition-all max-w-xs"
       >
-        <HiDocumentDownload className="text-2xl text-indigo-400 flex-shrink-0" />
+        <HiDocumentDownload className="text-2xl text-indigo-600 flex-shrink-0" />
         <div className="text-left min-w-0 flex-1">
-          <p className="text-xs font-bold text-white truncate">{msg.file_name || 'Download File'}</p>
-          <p className="text-[10px] text-slate-400">Click to view/download</p>
+          <p className="text-xs font-bold text-slate-900 truncate">{msg.file_name || 'Download File'}</p>
+          <p className="text-[10px] text-slate-500">Click to view/download</p>
         </div>
       </a>
     );
@@ -218,18 +218,18 @@ const AdminMessages = () => {
   const conversation = getConversation();
 
   if (loading) return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
+    <div className="min-h-screen bg-transparent flex items-center justify-center text-slate-500">
       Loading messages...
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 flex text-slate-100" style={{ height: '100vh' }}>
+    <div className="min-h-screen bg-transparent flex text-slate-100" style={{ height: '100vh' }}>
       
       {/* Left Panel: Contacts */}
-      <div className="w-80 border-r border-white/5 flex flex-col bg-slate-900/50">
-        <div className="p-6 border-b border-white/5">
-          <h1 className="text-xl font-black text-white mb-1">Messages</h1>
+      <div className="w-80 border-r border-slate-200/80 flex flex-col bg-slate-50">
+        <div className="p-6 border-b border-slate-200/80">
+          <h1 className="text-xl font-black text-slate-900 mb-1">Messages</h1>
           <p className="text-xs text-slate-500">
             {user.role === 'admin' && 'Message wardens and students'}
             {user.role === 'warden' && 'Message admin and students'}
@@ -238,15 +238,15 @@ const AdminMessages = () => {
         </div>
 
         {/* Search */}
-        <div className="p-4 border-b border-white/5">
-          <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+        <div className="p-4 border-b border-slate-200/80">
+          <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
             <HiSearch className="text-slate-500 flex-shrink-0" />
             <input
               type="text"
               placeholder="Search contacts..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="bg-transparent text-white text-sm outline-none flex-1 placeholder-slate-600"
+              className="bg-transparent text-slate-900 text-sm outline-none flex-1 placeholder-slate-600"
             />
           </div>
         </div>
@@ -262,15 +262,15 @@ const AdminMessages = () => {
               className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all mb-1 text-left ${
                 selectedContact?.id === contact.id
                   ? 'bg-indigo-600/20 border border-indigo-500/30'
-                  : 'hover:bg-white/5 border border-transparent'
+                  : 'hover:bg-slate-50 border border-transparent'
               }`}
             >
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-sm text-white flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm text-slate-900 flex-shrink-0">
                 {contact.name.charAt(0)}
               </div>
               <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-white truncate">{contact.name}</p>
+                  <p className="text-sm font-bold text-slate-900 truncate">{contact.name}</p>
                   <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border ${getRoleBadgeColor(contact.role)}`}>
                     {contact.role}
                   </span>
@@ -289,12 +289,12 @@ const AdminMessages = () => {
         {selectedContact ? (
           <>
             {/* Chat Header */}
-            <div className="p-6 border-b border-white/5 bg-slate-900/30 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center text-lg font-bold text-indigo-400">
+            <div className="p-6 border-b border-slate-200/80 bg-white/30 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center text-lg font-bold text-indigo-600">
                 {selectedContact.name.charAt(0)}
               </div>
               <div>
-                <h2 className="text-lg font-black text-white">{selectedContact.name}</h2>
+                <h2 className="text-lg font-black text-slate-900">{selectedContact.name}</h2>
                 <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border ${getRoleBadgeColor(selectedContact.role)}`}>
                   {selectedContact.role}
                 </span>
@@ -320,7 +320,7 @@ const AdminMessages = () => {
                         <div className={`px-5 py-3 rounded-2xl text-sm leading-relaxed ${
                           isMe
                             ? 'bg-indigo-600 text-white rounded-br-sm shadow-lg shadow-indigo-500/10'
-                            : 'bg-white/5 border border-white/10 text-slate-200 rounded-bl-sm'
+                            : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-bl-sm'
                         }`}>
                           {/* Render text if present */}
                           {msg.content && <p>{msg.content}</p>}
@@ -340,15 +340,15 @@ const AdminMessages = () => {
             </div>
 
             {/* Compose Box */}
-            <div className="border-t border-white/5 bg-slate-900/30 p-4">
+            <div className="border-t border-slate-200/80 bg-white/30 p-4">
               {/* Attachment Preview Card */}
               {attachment && (
-                <div className="mb-3 flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl max-w-sm">
+                <div className="mb-3 flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl max-w-sm">
                   <div className="flex items-center gap-3 min-w-0">
-                    <HiDocumentDownload className="text-xl text-indigo-400 flex-shrink-0" />
+                    <HiDocumentDownload className="text-xl text-indigo-600 flex-shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-white truncate">{attachment.name}</p>
-                      <p className="text-[10px] text-emerald-400 flex items-center gap-1">
+                      <p className="text-xs font-bold text-slate-900 truncate">{attachment.name}</p>
+                      <p className="text-[10px] text-emerald-600 flex items-center gap-1">
                         <HiCheck /> File uploaded successfully
                       </p>
                     </div>
@@ -358,7 +358,7 @@ const AdminMessages = () => {
                       setAttachment(null);
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
-                    className="p-1 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition-colors"
+                    className="p-1 hover:bg-slate-100 text-slate-500 hover:text-slate-900 rounded-lg transition-colors"
                   >
                     <HiX className="text-lg" />
                   </button>
@@ -377,8 +377,8 @@ const AdminMessages = () => {
                   type="button"
                   disabled={uploading || sending}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`bg-white/5 hover:bg-white/10 disabled:opacity-40 text-slate-400 hover:text-white p-3 rounded-xl border border-white/10 transition-all flex items-center justify-center flex-shrink-0 ${
-                    uploading ? 'animate-pulse text-indigo-400' : ''
+                  className={`bg-slate-50 hover:bg-slate-100 disabled:opacity-40 text-slate-500 hover:text-slate-900 p-3 rounded-xl border border-slate-200 transition-all flex items-center justify-center flex-shrink-0 ${
+                    uploading ? 'animate-pulse text-indigo-600' : ''
                   }`}
                   title="Upload Image/PDF/etc."
                 >
@@ -391,7 +391,7 @@ const AdminMessages = () => {
                   onChange={(e) => setMessageText(e.target.value)}
                   placeholder={uploading ? "Uploading attachment..." : `Message ${selectedContact.name}...`}
                   disabled={uploading}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-indigo-500 transition-all text-sm disabled:opacity-50"
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 outline-none focus:border-indigo-500 transition-all text-sm disabled:opacity-50"
                 />
                 <button
                   type="submit"

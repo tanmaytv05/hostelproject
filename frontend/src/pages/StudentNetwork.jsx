@@ -33,18 +33,18 @@ const StudentNetwork = () => {
   );
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100">
+    <div className="p-8 bg-transparent min-h-screen text-slate-100">
       <div className="max-w-7xl mx-auto">
         <header className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 text-glow">Hostel Network</h1>
-            <p className="text-slate-400">Connect with your fellow hostel residents.</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Hostel Network</h1>
+            <p className="text-slate-500">Connect with your fellow hostel residents.</p>
           </div>
           <div className="relative max-w-md w-full">
             <input 
               type="text" 
               placeholder="Search by name, branch, block or USN..." 
-              className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 pl-12 text-white focus:border-indigo-500 outline-none transition-all shadow-lg"
+              className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 pl-12 text-slate-900 focus:border-indigo-500 outline-none transition-all shadow-lg"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -63,31 +63,31 @@ const StudentNetwork = () => {
                     {student.name.charAt(0)}
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white leading-tight">{student.name}</h3>
+                    <h3 className="text-lg font-bold text-slate-900 leading-tight">{student.name}</h3>
                     <p className="text-xs text-slate-500 uppercase font-black tracking-widest">{student.branch}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="p-3 bg-white/5 rounded-xl">
+                  <div className="p-3 bg-slate-50 rounded-xl">
                     <p className="text-[10px] font-black uppercase text-slate-500 mb-1 flex items-center gap-1">
-                      <HiAcademicCap className="text-indigo-400" /> Academic
+                      <HiAcademicCap className="text-indigo-600" /> Academic
                     </p>
-                    <p className="text-sm font-bold text-white">{student.semester} Sem</p>
+                    <p className="text-sm font-bold text-slate-900">{student.semester} Sem</p>
                   </div>
-                  <div className="p-3 bg-white/5 rounded-xl">
+                  <div className="p-3 bg-slate-50 rounded-xl">
                     <p className="text-[10px] font-black uppercase text-slate-500 mb-1 flex items-center gap-1">
-                      <HiLocationMarker className="text-indigo-400" /> Room & Block
+                      <HiLocationMarker className="text-indigo-600" /> Room & Block
                     </p>
-                    <p className="text-sm font-bold text-white">
+                    <p className="text-sm font-bold text-slate-900">
                       {student.room_number ? `${student.room_number} (${student.block?.includes('Block') ? student.block : `${student.block || ''} Block`})` : 'N/A'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                  <div className="flex items-center gap-2 text-slate-400">
-                    <HiPhone className="text-indigo-400" />
+                <div className="flex items-center justify-between pt-4 border-t border-slate-200/80">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <HiPhone className="text-indigo-600" />
                     <span className="text-sm font-medium">{student.phone || 'Not Shared'}</span>
                   </div>
                   <div className="text-xs font-black text-slate-600 uppercase tracking-widest">

@@ -24,15 +24,15 @@ const SecurityAlerts = () => {
     fetchAlerts();
   }, []);
 
-  if (loading) return <div className="p-8 text-white">Loading security reports...</div>;
+  if (loading) return <div className="p-8 text-slate-900">Loading security reports...</div>;
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100">
+    <div className="p-8 bg-transparent min-h-screen text-slate-100">
       <div className="max-w-6xl mx-auto">
         <header className="mb-10 flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Campus Incident Reports</h1>
-            <p className="text-slate-400">Real-time alerts dispatched by campus security personnel.</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2">Campus Incident Reports</h1>
+            <p className="text-slate-500">Real-time alerts dispatched by campus security personnel.</p>
           </div>
           <div className="flex items-center gap-4 bg-rose-600/10 border border-rose-500/20 px-4 py-2 rounded-xl">
              <div className="w-2 h-2 bg-rose-500 rounded-full animate-ping"></div>
@@ -49,13 +49,13 @@ const SecurityAlerts = () => {
                     <HiLightningBolt />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white">{alert.title}</h3>
+                    <h3 className="text-xl font-bold text-slate-900">{alert.title}</h3>
                     <div className="flex gap-4 mt-1">
                       <p className="text-xs text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1">
-                        <HiUser className="text-indigo-400" /> {alert.security_name}
+                        <HiUser className="text-indigo-600" /> {alert.security_name}
                       </p>
                       <p className="text-xs text-slate-500 font-bold uppercase tracking-widest flex items-center gap-1">
-                        <HiClock className="text-indigo-400" /> {new Date(alert.created_at).toLocaleString()}
+                        <HiClock className="text-indigo-600" /> {new Date(alert.created_at).toLocaleString()}
                       </p>
                     </div>
                   </div>
@@ -67,12 +67,12 @@ const SecurityAlerts = () => {
                 </span>
               </div>
               
-              <div className="p-6 bg-black/40 rounded-2xl border border-white/5 text-slate-300 leading-relaxed font-medium">
+              <div className="p-6 bg-slate-900/40 rounded-2xl border border-slate-200/80 text-slate-700 leading-relaxed font-medium">
                 {alert.description}
               </div>
 
               <div className="mt-8 flex gap-4">
-                <button className="bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase px-6 py-3 rounded-xl transition-all">Acknowledge</button>
+                <button className="bg-slate-100 hover:bg-white/20 text-slate-900 text-xs font-black uppercase px-6 py-3 rounded-xl transition-all">Acknowledge</button>
                 <button className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black uppercase px-6 py-3 rounded-xl shadow-lg shadow-indigo-600/20 transition-all">Dispatch Support</button>
               </div>
             </div>

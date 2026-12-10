@@ -45,21 +45,21 @@ const SecurityScan = () => {
   };
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen">
+    <div className="p-8 bg-transparent min-h-screen">
       <div className="max-w-3xl mx-auto">
         <header className="mb-10 text-center">
           <div className="w-20 h-20 bg-rose-600/20 rounded-3xl flex items-center justify-center mx-auto mb-6">
             <HiLightningBolt className="text-4xl text-rose-500" />
           </div>
-          <h1 className="text-4xl font-black text-white mb-2">Gate Verification</h1>
-          <p className="text-slate-400">Scan QR or enter Leave ID to authorize exit/entry.</p>
+          <h1 className="text-4xl font-black text-slate-900 mb-2">Gate Verification</h1>
+          <p className="text-slate-500">Scan QR or enter Leave ID to authorize exit/entry.</p>
         </header>
 
         <form onSubmit={handleVerify} className="relative mb-12">
           <input 
             type="text" 
             placeholder="Enter Leave ID (e.g. 5)" 
-            className="w-full bg-white/5 border-2 border-white/10 rounded-[2rem] p-6 text-2xl font-black text-white pl-16 focus:border-rose-500 outline-none transition-all shadow-2xl"
+            className="w-full bg-slate-50 border-2 border-slate-200 rounded-[2rem] p-6 text-2xl font-black text-slate-900 pl-16 focus:border-rose-500 outline-none transition-all shadow-2xl"
             value={leaveId}
             onChange={(e) => setLeaveId(e.target.value)}
           />
@@ -74,20 +74,20 @@ const SecurityScan = () => {
         {error && (
           <div className="glass-card p-10 text-center border-rose-500/30 border-2 animate-in zoom-in duration-300">
             <HiXCircle className="text-7xl text-rose-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-black text-white mb-2">Pass Invalid</h2>
-            <p className="text-slate-400">{error}</p>
+            <h2 className="text-2xl font-black text-slate-900 mb-2">Pass Invalid</h2>
+            <p className="text-slate-500">{error}</p>
           </div>
         )}
 
         {leaveData && (
           <div className="glass-card overflow-hidden border-emerald-500/30 border-2 animate-in slide-in-from-bottom-8 duration-500">
-            <div className={`p-8 ${leaveData.status === 'approved' ? 'bg-emerald-500/10' : 'bg-rose-500/10'} flex justify-between items-center border-b border-white/5`}>
+            <div className={`p-8 ${leaveData.status === 'approved' ? 'bg-emerald-500/10' : 'bg-rose-500/10'} flex justify-between items-center border-b border-slate-200/80`}>
               <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-3xl font-black text-white">
+                <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-3xl font-black text-slate-900">
                   {leaveData.name.charAt(0)}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-white">{leaveData.name}</h2>
+                  <h2 className="text-2xl font-black text-slate-900">{leaveData.name}</h2>
                   <p className="text-xs text-slate-500 uppercase tracking-widest font-black">{leaveData.usn}</p>
                 </div>
               </div>
@@ -98,17 +98,17 @@ const SecurityScan = () => {
 
             <div className="p-8 space-y-8">
               <div className="grid grid-cols-2 gap-8">
-                <DetailItem icon={<HiLocationMarker />} label="Destination" value={leaveData.destination} color="text-indigo-400" />
-                <DetailItem icon={<HiClock />} label="Duration" value={`${new Date(leaveData.from_date).toLocaleDateString()} - ${new Date(leaveData.to_date).toLocaleDateString()}`} color="text-amber-400" />
+                <DetailItem icon={<HiLocationMarker />} label="Destination" value={leaveData.destination} color="text-indigo-600" />
+                <DetailItem icon={<HiClock />} label="Duration" value={`${new Date(leaveData.from_date).toLocaleDateString()} - ${new Date(leaveData.to_date).toLocaleDateString()}`} color="text-amber-600" />
               </div>
               <div className="grid grid-cols-2 gap-8">
-                <DetailItem icon={<HiIdentification />} label="Branch" value={leaveData.branch || 'N/A'} color="text-emerald-400" />
-                <DetailItem icon={<HiPhone />} label="Mobile" value={leaveData.phone || 'N/A'} color="text-rose-400" />
+                <DetailItem icon={<HiIdentification />} label="Branch" value={leaveData.branch || 'N/A'} color="text-emerald-600" />
+                <DetailItem icon={<HiPhone />} label="Mobile" value={leaveData.phone || 'N/A'} color="text-rose-600" />
               </div>
 
-              <div className="p-6 bg-white/5 rounded-2xl border border-white/5">
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/80">
                 <p className="text-[10px] font-black uppercase text-slate-500 mb-2">Permission Note</p>
-                <p className="text-slate-300 italic">"{leaveData.reason}"</p>
+                <p className="text-slate-700 italic">"{leaveData.reason}"</p>
               </div>
 
               {leaveData.status === 'approved' ? (
@@ -131,12 +131,12 @@ const SecurityScan = () => {
 
 const DetailItem = ({ icon, label, value, color }) => (
   <div className="flex gap-4">
-    <div className={`w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-xl ${color}`}>
+    <div className={`w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-xl ${color}`}>
       {icon}
     </div>
     <div>
       <p className="text-[10px] font-black uppercase text-slate-500 mb-1">{label}</p>
-      <p className="text-white font-bold">{value}</p>
+      <p className="text-slate-900 font-bold">{value}</p>
     </div>
   </div>
 );

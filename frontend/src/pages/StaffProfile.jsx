@@ -51,10 +51,10 @@ const StaffProfile = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-white">Loading profile...</div>;
+  if (loading) return <div className="p-8 text-slate-900">Loading profile...</div>;
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen">
+    <div className="p-8 bg-transparent min-h-screen">
       <div className="max-w-5xl mx-auto">
         <header className="mb-10 flex flex-col md:flex-row items-center gap-8 justify-between">
           <div className="flex items-center gap-8">
@@ -62,12 +62,12 @@ const StaffProfile = () => {
               {profile.name.charAt(0)}
             </div>
             <div>
-              <h1 className="text-4xl font-black text-white mb-2">{profile.name}</h1>
+              <h1 className="text-4xl font-black text-slate-900 mb-2">{profile.name}</h1>
               <div className="flex gap-3">
-                <span className="bg-rose-500/10 text-rose-400 px-3 py-1 rounded-full text-xs font-black border border-rose-500/20 uppercase tracking-widest flex items-center gap-2">
+                <span className="bg-rose-500/10 text-rose-600 px-3 py-1 rounded-full text-xs font-black border border-rose-500/20 uppercase tracking-widest flex items-center gap-2">
                   <HiBriefcase /> {profile.role}
                 </span>
-                <span className="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-xs font-black border border-emerald-500/20 uppercase tracking-widest flex items-center gap-2">
+                <span className="bg-emerald-500/10 text-emerald-600 px-3 py-1 rounded-full text-xs font-black border border-emerald-500/20 uppercase tracking-widest flex items-center gap-2">
                   <HiCheckCircle /> Staff Verified
                 </span>
               </div>
@@ -75,7 +75,7 @@ const StaffProfile = () => {
           </div>
           <button 
             onClick={() => setIsEditing(!isEditing)}
-            className="px-8 py-3 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-bold border border-white/10 transition-all"
+            className="px-8 py-3 bg-slate-50 hover:bg-slate-100 text-slate-900 rounded-2xl font-bold border border-slate-200 transition-all"
           >
             {isEditing ? 'Cancel Editing' : 'Edit Profile'}
           </button>
@@ -93,7 +93,7 @@ const StaffProfile = () => {
             <div>
               <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">Residential Address</label>
               <textarea 
-                className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white focus:border-rose-500 outline-none h-32"
+                className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 focus:border-rose-500 outline-none h-32"
                 value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})}
               />
             </div>
@@ -114,15 +114,15 @@ const StaffProfile = () => {
               </ProfileBlock>
 
               <ProfileBlock title="Residential Details" icon={<HiLocationMarker />}>
-                <p className="text-slate-300 leading-relaxed">{profile.address || 'No residential address recorded in the staff database.'}</p>
+                <p className="text-slate-700 leading-relaxed">{profile.address || 'No residential address recorded in the staff database.'}</p>
               </ProfileBlock>
             </div>
 
             <div className="space-y-8">
               <div className="glass-card p-8 border-t-4 border-rose-500 bg-gradient-to-b from-rose-500/5 to-transparent">
                 <div className="flex items-center gap-3 mb-6">
-                  <HiBriefcase className="text-2xl text-rose-400" />
-                  <h3 className="text-sm font-black uppercase tracking-widest text-white">Employment Info</h3>
+                  <HiBriefcase className="text-2xl text-rose-600" />
+                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Employment Info</h3>
                 </div>
                 <div className="space-y-6">
                   <InfoItem label="Department" value={profile.role.toUpperCase()} />
@@ -133,8 +133,8 @@ const StaffProfile = () => {
 
               <div className="glass-card p-8 border-t-4 border-amber-500 bg-gradient-to-b from-amber-500/5 to-transparent">
                 <div className="flex items-center gap-3 mb-6">
-                  <HiLightningBolt className="text-2xl text-amber-400" />
-                  <h3 className="text-sm font-black uppercase tracking-widest text-white">Emergency</h3>
+                  <HiLightningBolt className="text-2xl text-amber-600" />
+                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Emergency</h3>
                 </div>
                 <InfoItem label="Emergency Contact" value={profile.emergency_contact || 'None Added'} />
               </div>
@@ -148,10 +148,10 @@ const StaffProfile = () => {
 
 const ProfileBlock = ({ title, icon, children }) => (
   <div className="glass-card p-8 relative overflow-hidden group">
-    <div className="absolute -top-4 -right-4 p-8 text-white/[0.03] text-8xl group-hover:text-rose-500/[0.05] transition-colors">{icon}</div>
+    <div className="absolute -top-4 -right-4 p-8 text-slate-900/[0.03] text-8xl group-hover:text-rose-500/[0.05] transition-colors">{icon}</div>
     <div className="flex items-center gap-3 mb-8">
-      <div className="text-2xl text-rose-400">{icon}</div>
-      <h3 className="text-sm font-black uppercase tracking-widest text-white">{title}</h3>
+      <div className="text-2xl text-rose-600">{icon}</div>
+      <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">{title}</h3>
     </div>
     {children}
   </div>
@@ -160,7 +160,7 @@ const ProfileBlock = ({ title, icon, children }) => (
 const InfoItem = ({ label, value }) => (
   <div>
     <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">{label}</p>
-    <p className="text-white font-bold">{value}</p>
+    <p className="text-slate-900 font-bold">{value}</p>
   </div>
 );
 
@@ -169,7 +169,7 @@ const InputGroup = ({ label, value, onChange }) => (
     <label className="text-[10px] font-black uppercase text-slate-500 mb-2 block">{label}</label>
     <input 
       type="text" 
-      className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white focus:border-rose-500 outline-none transition-all"
+      className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 focus:border-rose-500 outline-none transition-all"
       value={value} onChange={(e) => onChange(e.target.value)}
     />
   </div>

@@ -156,19 +156,19 @@ const FeeList = () => {
   );
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100">
+    <div className="p-8 bg-transparent min-h-screen text-slate-100">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 text-glow">Fee Management</h1>
-            <p className="text-slate-400">Total Hostel Fee Structure: ₹{TOTAL_HOSTEL_FEE.toLocaleString()}</p>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Fee Management</h1>
+            <p className="text-slate-500">Total Hostel Fee Structure: ₹{TOTAL_HOSTEL_FEE.toLocaleString()}</p>
           </div>
           <div className="flex items-center gap-4">
             <div className="glass-card px-6 py-3 border-l-4 border-rose-500 flex items-center gap-4">
               <div>
                 <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">Official Deadline</p>
-                <p className="text-sm font-bold text-rose-400">
-                  {formatDate(deadline)} <span className="text-xs text-white/50 ml-1">{getDaysLeft(deadline)}</span>
+                <p className="text-sm font-bold text-rose-600">
+                  {formatDate(deadline)} <span className="text-xs text-slate-900/50 ml-1">{getDaysLeft(deadline)}</span>
                 </p>
               </div>
               {user.role === 'admin' && (
@@ -188,29 +188,29 @@ const FeeList = () => {
         {/* Stats Cards */}
         {user.role !== 'student' ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <StatCard title="Fully Paid Students" value={fullPaidCount} icon={<HiCheckCircle />} color="text-emerald-400" />
-            <StatCard title="Partially Paid" value={partialPaidCount} icon={<HiExclamationCircle />} color="text-amber-400" />
-            <StatCard title="Unpaid Invoices" value={unpaidCount} icon={<HiCurrencyRupee />} color="text-rose-400" />
+            <StatCard title="Fully Paid Students" value={fullPaidCount} icon={<HiCheckCircle />} color="text-emerald-600" />
+            <StatCard title="Partially Paid" value={partialPaidCount} icon={<HiExclamationCircle />} color="text-amber-600" />
+            <StatCard title="Unpaid Invoices" value={unpaidCount} icon={<HiCurrencyRupee />} color="text-rose-600" />
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <StatCard title="Total Paid" value={`₹${totalPaid.toLocaleString()}`} icon={<HiCheckCircle />} color="text-emerald-400" />
-            <StatCard title="Total Dues" value={`₹${totalDues.toLocaleString()}`} icon={<HiExclamationCircle />} color="text-rose-400" />
-            <StatCard title="Annual Balance" value={`₹${(TOTAL_HOSTEL_FEE - totalPaid).toLocaleString()}`} icon={<HiCurrencyRupee />} color="text-indigo-400" />
+            <StatCard title="Total Paid" value={`₹${totalPaid.toLocaleString()}`} icon={<HiCheckCircle />} color="text-emerald-600" />
+            <StatCard title="Total Dues" value={`₹${totalDues.toLocaleString()}`} icon={<HiExclamationCircle />} color="text-rose-600" />
+            <StatCard title="Annual Balance" value={`₹${(TOTAL_HOSTEL_FEE - totalPaid).toLocaleString()}`} icon={<HiCurrencyRupee />} color="text-indigo-600" />
           </div>
         )}
 
         {user.role !== 'student' && (
-          <div className="flex gap-4 mb-6 border-b border-white/5 pb-2">
+          <div className="flex gap-4 mb-6 border-b border-slate-200/80 pb-2">
             <button 
               onClick={() => setActiveTab('fees')}
-              className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'fees' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-4 py-2 font-bold text-sm transition-all rounded-lg ${activeTab === 'fees' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-500 hover:text-white hover:bg-slate-50'}`}
             >
               Hostel Fees
             </button>
             <button 
               onClick={() => setActiveTab('requests')}
-              className={`px-4 py-2 font-bold text-sm transition-all rounded-lg flex items-center gap-2 ${activeTab === 'requests' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}
+              className={`px-4 py-2 font-bold text-sm transition-all rounded-lg flex items-center gap-2 ${activeTab === 'requests' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-500 hover:text-white hover:bg-slate-50'}`}
             >
               Payment Requests
               {paymentRequests.filter(r => r.status === 'pending').length > 0 && (
@@ -228,7 +228,7 @@ const FeeList = () => {
               <input 
                 type="text" 
                 placeholder="Search by student name or status..." 
-                className="w-full bg-white/5 border border-white/10 rounded-xl p-3 pl-10 text-white outline-none focus:border-indigo-500 transition-all shadow-lg"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 pl-10 text-slate-900 outline-none focus:border-indigo-500 transition-all shadow-lg"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -241,7 +241,7 @@ const FeeList = () => {
         {user.role !== 'student' && activeTab === 'requests' ? (
           <div className="glass-card overflow-hidden">
             <table className="w-full text-left">
-              <thead className="bg-white/5 text-slate-400 text-xs uppercase font-bold tracking-widest">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-widest">
                 <tr>
                   <th className="px-6 py-4">Student</th>
                   <th className="px-6 py-4">Fee Details</th>
@@ -261,27 +261,27 @@ const FeeList = () => {
                   paymentRequests.map(req => (
                     <tr key={req.request_id} className="hover:bg-white/[0.02]">
                       <td className="px-6 py-4">
-                        <p className="font-bold text-white">{req.student_name}</p>
-                        <p className="text-xs text-slate-400">{req.student_number}</p>
+                        <p className="font-bold text-slate-900">{req.student_name}</p>
+                        <p className="text-xs text-slate-500">{req.student_number}</p>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="text-xs text-slate-400">Total: ₹{parseFloat(req.fee_total).toLocaleString()}</p>
+                        <p className="text-xs text-slate-500">Total: ₹{parseFloat(req.fee_total).toLocaleString()}</p>
                         <p className="text-xs text-slate-500">Paid: ₹{parseFloat(req.fee_paid).toLocaleString()}</p>
                       </td>
-                      <td className="px-6 py-4 font-bold text-emerald-400">
+                      <td className="px-6 py-4 font-bold text-emerald-600">
                         ₹{parseFloat(req.amount).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 text-xs font-mono text-slate-300">
+                      <td className="px-6 py-4 text-xs font-mono text-slate-700">
                         {req.transaction_id}
                       </td>
-                      <td className="px-6 py-4 text-xs text-slate-400">
+                      <td className="px-6 py-4 text-xs text-slate-500">
                         {new Date(req.created_at).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${
-                          req.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
-                          req.status === 'rejected' ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' :
-                          'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                          req.status === 'approved' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 
+                          req.status === 'rejected' ? 'bg-rose-500/10 text-rose-600 border-rose-500/20' :
+                          'bg-amber-500/10 text-amber-600 border-amber-500/20'
                         }`}>
                           {req.status}
                         </span>
@@ -292,13 +292,13 @@ const FeeList = () => {
                           <div className="flex gap-2">
                             <button 
                               onClick={() => handleApproveRequest(req.request_id)}
-                              className="bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-emerald-500/30"
+                              className="bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-emerald-500/30"
                             >
                               Approve
                             </button>
                             <button 
                               onClick={() => handleRejectRequest(req.request_id)}
-                              className="bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-rose-500/30"
+                              className="bg-rose-500/20 hover:bg-rose-500 text-rose-600 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all border border-rose-500/30"
                             >
                               Reject
                             </button>
@@ -317,7 +317,7 @@ const FeeList = () => {
           /* Fees List Tab (Warden/Admin/Student) */
           <div className="glass-card overflow-hidden">
             <table className="w-full text-left">
-              <thead className="bg-white/5 text-slate-400 text-xs uppercase font-bold tracking-widest">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-widest">
                 <tr>
                   <th className="px-6 py-4">Student Name</th>
                   <th className="px-6 py-4">Paid</th>
@@ -337,23 +337,23 @@ const FeeList = () => {
                   return (
                     <tr key={fee.fee_id} className="hover:bg-white/[0.02]">
                       <td className="px-6 py-4">
-                        <p className="font-bold text-white">{fee.name || 'Monthly Hostel Fee'}</p>
+                        <p className="font-bold text-slate-900">{fee.name || 'Monthly Hostel Fee'}</p>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="text-sm font-bold text-emerald-400">₹{paidAmt.toLocaleString()}</p>
+                        <p className="text-sm font-bold text-emerald-600">₹{paidAmt.toLocaleString()}</p>
                       </td>
-                      <td className="px-6 py-4 font-bold text-rose-400">₹{balance.toLocaleString()}</td>
+                      <td className="px-6 py-4 font-bold text-rose-600">₹{balance.toLocaleString()}</td>
                       <td className="px-6 py-4">
-                        <div className={`flex items-center gap-2 text-xs font-bold ${isOverdue ? 'text-rose-500 animate-pulse' : 'text-slate-400'}`}>
+                        <div className={`flex items-center gap-2 text-xs font-bold ${isOverdue ? 'text-rose-500 animate-pulse' : 'text-slate-500'}`}>
                           <HiCalendar />
                           {new Date(fee.due_date).toLocaleDateString()}
                         </div>
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${
-                          fee.status === 'paid' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
-                          fee.status === 'partial' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' :
-                          'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                          fee.status === 'paid' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 
+                          fee.status === 'partial' ? 'bg-amber-500/10 text-amber-600 border-amber-500/20' :
+                          'bg-rose-500/10 text-rose-600 border-rose-500/20'
                         }`}>
                           {fee.status}
                         </span>
@@ -383,10 +383,10 @@ const FeeList = () => {
         {/* Student Online Payments History */}
         {user.role === 'student' && (
           <div className="mt-12">
-            <h2 className="text-xl font-bold text-white mb-6 text-glow">Your Online Payments (Awaiting Warden Approval)</h2>
+            <h2 className="text-xl font-bold text-slate-900 mb-6 ">Your Online Payments (Awaiting Warden Approval)</h2>
             <div className="glass-card overflow-hidden">
               <table className="w-full text-left">
-                <thead className="bg-white/5 text-slate-400 text-xs uppercase font-bold tracking-widest">
+                <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-widest">
                   <tr>
                     <th className="px-6 py-4">Amount</th>
                     <th className="px-6 py-4">Transaction ID</th>
@@ -403,25 +403,25 @@ const FeeList = () => {
                   ) : (
                     paymentRequests.map(req => (
                       <tr key={req.request_id} className="hover:bg-white/[0.02]">
-                        <td className="px-6 py-4 font-bold text-emerald-400">
+                        <td className="px-6 py-4 font-bold text-emerald-600">
                           ₹{parseFloat(req.amount).toLocaleString()}
                         </td>
-                        <td className="px-6 py-4 text-xs font-mono text-slate-300">
+                        <td className="px-6 py-4 text-xs font-mono text-slate-700">
                           {req.transaction_id}
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-400">
+                        <td className="px-6 py-4 text-xs text-slate-500">
                           {new Date(req.created_at).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4">
                           <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase border ${
-                            req.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
-                            req.status === 'rejected' ? 'bg-rose-500/10 text-rose-400 border-rose-500/20' :
-                            'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                            req.status === 'approved' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 
+                            req.status === 'rejected' ? 'bg-rose-500/10 text-rose-600 border-rose-500/20' :
+                            'bg-amber-500/10 text-amber-600 border-amber-500/20'
                           }`}>
                             {req.status}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-400 italic">
+                        <td className="px-6 py-4 text-xs text-slate-500 italic">
                           {req.remarks || '-'}
                         </td>
                       </tr>
@@ -435,27 +435,27 @@ const FeeList = () => {
 
         {/* Record Payment Modal */}
         {showPayModal && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="glass-card w-full max-w-md p-8">
-              <h2 className="text-xl font-bold text-white mb-6">
+              <h2 className="text-xl font-bold text-slate-900 mb-6">
                 {user.role === 'student' ? 'Secure Online Payment' : 'Record Payment'}
               </h2>
               
-              <div className="p-5 bg-white/5 rounded-2xl mb-6 border border-white/10">
+              <div className="p-5 bg-slate-50 rounded-2xl mb-6 border border-slate-200">
                 <div className="flex justify-between items-end mb-4">
                   <div>
                     <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest mb-1">Total Fee</p>
-                    <p className="text-lg font-bold text-white">₹{parseFloat(selectedFee.amount).toLocaleString()}</p>
+                    <p className="text-lg font-bold text-slate-900">₹{parseFloat(selectedFee.amount).toLocaleString()}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-[10px] text-emerald-500 uppercase font-black tracking-widest mb-1">Already Paid</p>
-                    <p className="text-lg font-bold text-emerald-400">₹{parseFloat(selectedFee.paid_amount || 0).toLocaleString()}</p>
+                    <p className="text-lg font-bold text-emerald-600">₹{parseFloat(selectedFee.paid_amount || 0).toLocaleString()}</p>
                   </div>
                 </div>
                 
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-4 border-t border-slate-200">
                   <p className="text-xs text-slate-500 uppercase font-black tracking-widest mb-1">Total Hostel Balance</p>
-                  <p className="text-3xl font-black text-rose-400">₹{(TOTAL_HOSTEL_FEE - (selectedFee.paid_amount || 0)).toLocaleString()}</p>
+                  <p className="text-3xl font-black text-rose-600">₹{(TOTAL_HOSTEL_FEE - (selectedFee.paid_amount || 0)).toLocaleString()}</p>
                 </div>
               </div>
 
@@ -463,10 +463,10 @@ const FeeList = () => {
                 <div>
                   <label className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Payment Amount</label>
                   <div className="relative">
-                    <HiCurrencyRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl" />
+                    <HiCurrencyRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl" />
                     <input 
                       type="number" placeholder="Enter Amount..." required 
-                      className="w-full bg-white/5 border border-white/10 rounded-xl p-4 pl-12 text-white text-lg font-bold outline-none focus:border-indigo-500 transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 pl-12 text-slate-900 text-lg font-bold outline-none focus:border-indigo-500 transition-all"
                       value={payAmount} onChange={(e) => setPayAmount(e.target.value)}
                       max={TOTAL_HOSTEL_FEE - (selectedFee.paid_amount || 0)}
                     />
@@ -478,7 +478,7 @@ const FeeList = () => {
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-2">Transaction ID / Reference (UPI/NEFT/Bank)</label>
                     <input 
                       type="text" placeholder="Enter Transaction Reference ID..." required 
-                      className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-sm outline-none focus:border-indigo-500 transition-all font-bold"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 text-sm outline-none focus:border-indigo-500 transition-all font-bold"
                       value={transactionId} onChange={(e) => setTransactionId(e.target.value)}
                     />
                   </div>
@@ -486,7 +486,7 @@ const FeeList = () => {
 
                 {payAmount && (
                   <div className="p-4 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex justify-between items-center">
-                    <span className="text-xs font-bold text-indigo-400 uppercase tracking-widest">New Balance Will Be</span>
+                    <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest">New Balance Will Be</span>
                     <span className="text-xl font-black text-indigo-300">
                       ₹{Math.max(0, (TOTAL_HOSTEL_FEE - (selectedFee.paid_amount || 0) - payAmount)).toLocaleString()}
                     </span>
@@ -497,7 +497,7 @@ const FeeList = () => {
                   <button type="submit" className="flex-1 btn-primary py-4 text-sm">
                     {user.role === 'student' ? 'Pay Securely' : 'Confirm Payment'}
                   </button>
-                  <button type="button" onClick={() => { setShowPayModal(false); setPayAmount(''); }} className="flex-1 bg-white/5 text-slate-300 rounded-xl font-bold hover:bg-white/10 transition-all">Cancel</button>
+                  <button type="button" onClick={() => { setShowPayModal(false); setPayAmount(''); }} className="flex-1 bg-slate-50 text-slate-700 rounded-xl font-bold hover:bg-slate-100 transition-all">Cancel</button>
                 </div>
               </form>
             </div>
@@ -506,31 +506,31 @@ const FeeList = () => {
 
         {/* New Invoice Modal */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="glass-card w-full max-w-md p-8">
-              <h2 className="text-xl font-bold text-white mb-6">Generate New Invoice</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-6">Generate New Invoice</h2>
               <form onSubmit={handleGenerateInvoice} className="space-y-4">
                 <select 
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 outline-none"
                   value={formData.student_id} onChange={(e) => setFormData({...formData, student_id: e.target.value})}
                 >
-                  <option value="" className="bg-slate-900 text-white">Select Student...</option>
-                  {students.map(s => <option key={s.student_id} value={s.student_id} className="bg-slate-900 text-white">{s.name}</option>)}
+                  <option value="" className="bg-white text-slate-900">Select Student...</option>
+                  {students.map(s => <option key={s.student_id} value={s.student_id} className="bg-white text-slate-900">{s.name}</option>)}
                 </select>
                 <div className="relative">
-                  <HiCurrencyRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl" />
+                  <HiCurrencyRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl" />
                   <input 
                     type="number" placeholder="Invoice Amount" required 
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 pl-12 text-white font-bold outline-none focus:border-indigo-500 transition-all" 
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 pl-12 text-slate-900 font-bold outline-none focus:border-indigo-500 transition-all" 
                     value={formData.amount} 
                     onChange={(e) => setFormData({...formData, amount: e.target.value})} 
                   />
                 </div>
-                <input type="date" required className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white [color-scheme:dark]" value={formData.due_date} onChange={(e) => setFormData({...formData, due_date: e.target.value})} />
+                <input type="date" required className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 [color-scheme:dark]" value={formData.due_date} onChange={(e) => setFormData({...formData, due_date: e.target.value})} />
                 <div className="flex gap-4 pt-4">
                   <button type="submit" className="flex-1 btn-primary">Create Invoice</button>
-                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-white/5 text-slate-300 rounded-xl font-bold">Cancel</button>
+                  <button type="button" onClick={() => setShowModal(false)} className="flex-1 bg-slate-50 text-slate-700 rounded-xl font-bold">Cancel</button>
                 </div>
               </form>
             </div>
@@ -539,12 +539,12 @@ const FeeList = () => {
 
         {/* Deadline Modal */}
         {showDeadlineModal && (
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="glass-card w-full max-w-md p-8">
-              <h2 className="text-xl font-bold text-white mb-6">Announce Last Date to Pay</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-6">Announce Last Date to Pay</h2>
               <input 
                 type="date" required 
-                className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white outline-none focus:border-rose-500 transition-all mb-6 [color-scheme:dark]"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-900 outline-none focus:border-rose-500 transition-all mb-6 [color-scheme:dark]"
                 value={newDeadline} onChange={(e) => setNewDeadline(e.target.value)}
               />
               <div className="flex gap-4">
@@ -558,7 +558,7 @@ const FeeList = () => {
                 }} className="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-rose-500/20 text-sm">
                   Announce Date
                 </button>
-                <button onClick={() => setShowDeadlineModal(false)} className="flex-1 bg-white/5 text-slate-300 rounded-xl font-bold hover:bg-white/10 transition-all">Cancel</button>
+                <button onClick={() => setShowDeadlineModal(false)} className="flex-1 bg-slate-50 text-slate-700 rounded-xl font-bold hover:bg-slate-100 transition-all">Cancel</button>
               </div>
             </div>
           </div>
@@ -570,10 +570,10 @@ const FeeList = () => {
 
 const StatCard = ({ title, value, icon, color }) => (
   <div className="glass-card p-6 flex items-center gap-6">
-    <div className={`p-4 rounded-2xl bg-white/5 ${color} text-2xl`}>{icon}</div>
+    <div className={`p-4 rounded-2xl bg-slate-50 ${color} text-2xl`}>{icon}</div>
     <div>
       <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">{title}</p>
-      <p className="text-2xl font-black text-white">{value}</p>
+      <p className="text-2xl font-black text-slate-900">{value}</p>
     </div>
   </div>
 );

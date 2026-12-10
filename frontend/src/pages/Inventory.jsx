@@ -57,15 +57,15 @@ const Inventory = () => {
   };
 
   if (user.role !== 'admin' && user.role !== 'warden') {
-    return <div className="p-8 text-white">Access Denied. Admins and Wardens only.</div>;
+    return <div className="p-8 text-slate-900">Access Denied. Admins and Wardens only.</div>;
   }
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen">
+    <div className="p-8 bg-transparent min-h-screen">
       <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2 text-glow">Store Room Inventory</h1>
-          <p className="text-slate-400">Track equipment like bulbs, fans, taps, and other necessary items.</p>
+          <h1 className="text-3xl font-bold text-slate-900 mb-2 ">Store Room Inventory</h1>
+          <p className="text-slate-500">Track equipment like bulbs, fans, taps, and other necessary items.</p>
         </div>
         {user.role === 'warden' && (
           <button 
@@ -92,7 +92,7 @@ const Inventory = () => {
                     <div className="flex gap-2">
                       <button 
                         onClick={() => { setFormData(item); setShowModal(true); }}
-                        className="p-2 text-slate-500 hover:text-white transition-colors"
+                        className="p-2 text-slate-500 hover:text-slate-900 transition-colors"
                       >
                         <HiOutlinePencilAlt />
                       </button>
@@ -105,12 +105,12 @@ const Inventory = () => {
                     </div>
                   )}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-1">{item.name}</h3>
-                <p className="text-slate-400 text-sm mb-4">{item.description || 'No description provided.'}</p>
+                <h3 className="text-xl font-bold text-slate-900 mb-1">{item.name}</h3>
+                <p className="text-slate-500 text-sm mb-4">{item.description || 'No description provided.'}</p>
               </div>
-              <div className="flex justify-between items-center pt-4 border-t border-slate-800">
+              <div className="flex justify-between items-center pt-4 border-t border-slate-200">
                 <span className="text-slate-500 text-xs uppercase font-bold tracking-wider">Quantity</span>
-                <span className={`text-2xl font-black ${item.quantity < 5 ? 'text-rose-500' : 'text-emerald-400'}`}>
+                <span className={`text-2xl font-black ${item.quantity < 5 ? 'text-rose-500' : 'text-emerald-600'}`}>
                   {item.quantity}
                 </span>
               </div>
@@ -120,44 +120,44 @@ const Inventory = () => {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="glass-card w-full max-w-md p-8">
-            <h2 className="text-2xl font-bold text-white mb-6">Inventory Item</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">Inventory Item</h2>
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
-                <label className="block text-slate-400 text-sm font-bold mb-2">Item Name</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">Item Name</label>
                 <input 
                   type="text" 
                   required
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:border-emerald-500 transition-colors"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
                   placeholder="e.g., LED Bulb 9W"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-slate-400 text-sm font-bold mb-2">Quantity</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">Quantity</label>
                 <input 
                   type="number" 
                   required
                   min="0"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:border-emerald-500 transition-colors"
                   value={formData.quantity}
                   onChange={(e) => setFormData({...formData, quantity: parseInt(e.target.value)})}
                 />
               </div>
               <div className="mb-6">
-                <label className="block text-slate-400 text-sm font-bold mb-2">Description</label>
+                <label className="block text-slate-500 text-sm font-bold mb-2">Description</label>
                 <textarea 
                   rows="3"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:border-emerald-500 transition-colors"
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   placeholder="Additional details..."
                 ></textarea>
               </div>
               <div className="flex justify-end gap-4">
-                <button type="button" onClick={() => setShowModal(false)} className="px-6 py-2 text-slate-400 hover:text-white transition-colors">Cancel</button>
+                <button type="button" onClick={() => setShowModal(false)} className="px-6 py-2 text-slate-500 hover:text-slate-900 transition-colors">Cancel</button>
                 <button type="submit" className="px-8 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold transition-all shadow-lg shadow-emerald-500/20">Save Item</button>
               </div>
             </form>

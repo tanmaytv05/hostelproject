@@ -9,7 +9,7 @@ import {
 } from 'react-icons/hi';
 
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen = true, onClose }) => {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem('user'));
   const [unreadCount, setUnreadCount] = useState(0);
@@ -74,59 +74,64 @@ const Sidebar = () => {
 
 
   return (
-    <div className="w-64 min-h-screen bg-slate-900 border-r border-white/5 flex flex-col p-6">
-      <div className="mb-10 px-2">
-        <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
-          HostelHub
-        </h1>
-        <p className="text-[10px] uppercase tracking-widest text-slate-500 font-black mt-1">Smart Management</p>
-      </div>
-
-      <nav className="flex-1 space-y-2">
+    <aside
+      className={`
+        fixed lg:static top-16 bottom-0 left-0 z-30 h-full
+        bg-white border-r border-slate-200/90 flex flex-col shadow-sm
+        transition-all duration-200 ease-in-out overflow-hidden shrink-0
+        ${isOpen ? 'w-64 p-5 translate-x-0' : 'w-0 p-0 border-r-0 -translate-x-full lg:translate-x-0'}
+      `}
+    >
+      <nav className="flex-1 space-y-1 overflow-y-auto overscroll-contain pr-1">
         {navItems.filter(item => item.roles.includes(user.role)).map((item) => (
           <NavLink
             key={item.name}
             to={item.path}
             className={({ isActive }) => `
-              flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200
-              ${isActive ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'}
+              flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150
+              ${isActive
+                ? 'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100 shadow-sm'
+                : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'}
             `}
             onClick={() => {
               if (item.name === 'Messages') {
                 setUnreadCount(0);
               }
+              if (window.innerWidth < 1024 && onClose) {
+                onClose();
+              }
             }}
           >
-            <span className="text-xl">{item.icon}</span>
-            <span className="font-medium text-sm flex-1">{item.name}</span>
+            <span className="text-lg">{item.icon}</span>
+            <span className="text-sm flex-1">{item.name}</span>
             {item.name === 'Messages' && unreadCount > 0 && (
-              <span className="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg shadow-rose-500/20">
-                {unreadCount} New
+              <span className="bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                {unreadCount}
               </span>
             )}
           </NavLink>
         ))}
       </nav>
 
-      <div className="mt-auto pt-6 border-t border-white/5">
-        <div className="flex items-center gap-3 mb-6 px-2">
-          <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xs">
+      <div className="mt-auto pt-5 border-t border-slate-200/80">
+        <div className="flex items-center gap-3 mb-4 px-2 py-2 rounded-xl bg-slate-50 border border-slate-200/60">
+          <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs">
             {user.name.charAt(0)}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-white truncate">{user.name}</p>
-            <p className="text-[10px] text-slate-500 uppercase tracking-tighter">{user.role}</p>
+            <p className="text-sm font-semibold text-slate-900 truncate">{user.name}</p>
+            <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{user.role}</p>
           </div>
         </div>
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center gap-4 px-4 py-3 text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all"
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 text-rose-600 hover:bg-rose-50 rounded-xl transition-all font-medium text-sm"
         >
-          <HiLogout className="text-xl" />
-          <span className="font-medium text-sm">Logout</span>
+          <HiLogout className="text-lg" />
+          <span>Logout</span>
         </button>
       </div>
-    </div>
+    </aside>
   );
 };
 
